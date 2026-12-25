@@ -13,6 +13,7 @@ Rebased for systemd 255 (scarthgap): upstream removed
 device_supported() in favor of udev_available() (commit f374631a56
 "core/device: use udev_available()"), so the container check moved
 there. Semantics unchanged: $container set -> device units off.
+Upstream-Status: Pending
 ---
  src/shared/udev-util.c | 8 ++++++++
  1 file changed, 8 insertions(+)
