@@ -5,6 +5,7 @@ Subject: [PATCH] Create block devs containers
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
 Signed-off-by: Mark Asselstine <mark.asselstine@windriver.com>
+Upstream-Status: Pending
 ---
  rules.d/50-udev-default.rules.in | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)

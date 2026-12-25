@@ -13,6 +13,7 @@ link can be shared to a different name space by using a bind
 mount.
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  dtach.h  |    6 
  main.c   |   27 ++++

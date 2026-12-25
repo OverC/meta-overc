@@ -156,6 +156,7 @@ OVERC_DOM0_FS = " \
 OVERC_COMMON_DOC = " \
      man \
      man-pages \
+     groff-doc \
     "
 
 OVERC_COMMON_PERL = " \

@@ -8,6 +8,7 @@ The /var/ dir sometimes are mount on volatile device, which will cause
 problem, so add an option to change it to a more safe place.
 
 Signed-off-by: fli <fupan.li@windriver.com>
+Upstream-Status: Pending
 ---
  smart/const.py | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

@@ -11,7 +11,7 @@ do_configure() {
 }
 
 do_install() {
-        install -m 0755 ${WORKDIR}/init-server.sh ${D}/init
+        install -m 0755 ${UNPACKDIR}/init-server.sh ${D}/init
 
 	# Create device nodes expected by some kernels in initramfs
 	# before even executing /init.

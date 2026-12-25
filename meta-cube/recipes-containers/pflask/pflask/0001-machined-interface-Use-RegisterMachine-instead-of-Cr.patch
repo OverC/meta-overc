@@ -19,6 +19,7 @@ only the pid operations.  The OverC manager will take care of all the
 cgroups and management of the instances.
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  src/machine.c | 6 ++++++
  1 file changed, 6 insertions(+)

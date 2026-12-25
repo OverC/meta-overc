@@ -18,14 +18,14 @@ SYSTEMD_AUTO_ENABLE:${PN} = "enable"
 
 do_install:append() {
     install -d ${D}${systemd_system_unitdir}
-    install -m 0644 ${WORKDIR}/cube-cmd-server.service ${D}${systemd_system_unitdir}
+    install -m 0644 ${UNPACKDIR}/cube-cmd-server.service ${D}${systemd_system_unitdir}
 
     install -d ${D}${sysconfdir}
-    install -m 0644 ${WORKDIR}/cube-cmd-server.conf ${D}${sysconfdir}/
+    install -m 0644 ${UNPACKDIR}/cube-cmd-server.conf ${D}${sysconfdir}/
 
     install -d ${D}${localstatedir}/lib/cube-cmd-server/functions.d/
-    cp -r ${WORKDIR}/functions.d/* ${D}${localstatedir}/lib/cube-cmd-server/functions.d/
-    install -m 0644 ${WORKDIR}/auth.db ${D}${localstatedir}/lib/cube-cmd-server/
+    cp -r ${UNPACKDIR}/functions.d/* ${D}${localstatedir}/lib/cube-cmd-server/functions.d/
+    install -m 0644 ${UNPACKDIR}/auth.db ${D}${localstatedir}/lib/cube-cmd-server/
 }
 
 FILES:${PN} = "${sysconfdir}/ \

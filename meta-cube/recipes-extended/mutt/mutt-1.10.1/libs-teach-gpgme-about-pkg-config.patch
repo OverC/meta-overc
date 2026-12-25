@@ -4,6 +4,7 @@ Date: Wed, 8 Apr 2015 15:55:25 -0400
 Subject: [PATCH 2/2] libs: teach gpgme about pkg-config
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@windriver.com>
+Upstream-Status: Pending
 ---
  m4/gpgme.m4 | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)

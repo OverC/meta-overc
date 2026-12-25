@@ -25,23 +25,27 @@ SYSTEMD_PACKAGES = "${PN}"
 SYSTEMD_SERVICE:${PN} = "essential-autostart.service reload-dom0-snapshot.service essential-opt-mount.service"
 
 do_compile() {
-	${CC} ${CFLAGS} ${LDFLAGS} -Wall ${WORKDIR}/daemonize-sigusr1-wait.c -o ${B}/daemonize-sigusr1-wait
+	${CC} ${CFLAGS} ${LDFLAGS} -Wall ${UNPACKDIR}/daemonize-sigusr1-wait.c -o ${B}/daemonize-sigusr1-wait
 }
 
 do_install() {
     install -d ${D}/${sbindir}
     install -m 0755 ${B}/daemonize-sigusr1-wait ${D}/${sbindir}
     for i in ${SRC_FILES_LIST}; do
-        install -m 0755 ${WORKDIR}/${i} ${D}/${sbindir}
+        install -m 0755 ${UNPACKDIR}/${i} ${D}/${sbindir}
     done
 
     install -d ${D}${systemd_unitdir}/system/
-    install -m 0644 ${WORKDIR}/essential-autostart.service ${D}${systemd_unitdir}/system/
-    install -m 0644 ${WORKDIR}/reload-dom0-snapshot.service ${D}${systemd_unitdir}/system/
-    install -m 0644 ${WORKDIR}/essential-opt-mount.service ${D}${systemd_unitdir}/system/
+    install -m 0644 ${UNPACKDIR}/essential-autostart.service ${D}${systemd_unitdir}/system/
+    install -m 0644 ${UNPACKDIR}/reload-dom0-snapshot.service ${D}${systemd_unitdir}/system/
+    install -m 0644 ${UNPACKDIR}/essential-opt-mount.service ${D}${systemd_unitdir}/system/
 }
 
 FILES:${PN} += "${sbin} \
                 ${systemd_unitdir}/system \
                 ${sysconfdir} \
 "
+
+# Legacy C code: GCC 15 (gnu23 default) turns K&R-era declarations and
+# pointer mismatches into hard errors. Keep these building.
+CFLAGS += "-std=gnu11 -Wno-error=implicit-function-declaration -Wno-error=int-conversion -Wno-error=implicit-int -Wno-error=incompatible-pointer-types -Wno-error=return-mismatch"

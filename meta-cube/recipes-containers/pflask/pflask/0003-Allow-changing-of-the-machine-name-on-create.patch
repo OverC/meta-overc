@@ -7,6 +7,7 @@ If instances can be uniquely named they are far easier to manage with
 machinectl.
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  src/cmdline.c | 22 +++++++++++++++++++++-
  src/cmdline.h |  4 ++++

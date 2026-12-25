@@ -4,6 +4,7 @@ Date: Thu, 26 Jan 2017 10:52:06 -0800
 Subject: [PATCH 6/6] Fix segementation fault if TERM variable is not set
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  src/pflask.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)

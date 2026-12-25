@@ -7,7 +7,7 @@ SRC_URI = "file://wdt-tool.c \
 	file://Makefile \
 	"
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 do_install() {
 	oe_runmake DEST=${D} install

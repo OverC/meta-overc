@@ -1,6 +1,6 @@
 SUMMARY = "OverC support utilities"
 LICENSE = "GPL-2.0-only"
-LIC_FILES_CHKSUM = "file://${WORKDIR}/source/COPYING;md5=751419260aa954499f7abaabaa882bbe"
+LIC_FILES_CHKSUM = "file://source/COPYING;md5=751419260aa954499f7abaabaa882bbe"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}:"
 
@@ -27,17 +27,17 @@ do_install() {
     install -d ${D}${sbindir}
 
     # The rest are local utilities
-    install -m755 ${WORKDIR}/source/cube-console ${D}${sbindir}
-    install -m755 ${WORKDIR}/source/cube-ctl ${D}${sbindir}
-    install -m755 ${WORKDIR}/source/cube-cmd ${D}${sbindir}
-    install -m755 ${WORKDIR}/source/c3-cap ${D}${sbindir}
-    install -m755 ${WORKDIR}/source/cube-cfg ${D}${sbindir}
-    install -m755 ${WORKDIR}/source/cube ${D}${sbindir}
-    install -m755 ${WORKDIR}/source/nctl ${D}${sbindir}
+    install -m755 ${UNPACKDIR}/source/cube-console ${D}${sbindir}
+    install -m755 ${UNPACKDIR}/source/cube-ctl ${D}${sbindir}
+    install -m755 ${UNPACKDIR}/source/cube-cmd ${D}${sbindir}
+    install -m755 ${UNPACKDIR}/source/c3-cap ${D}${sbindir}
+    install -m755 ${UNPACKDIR}/source/cube-cfg ${D}${sbindir}
+    install -m755 ${UNPACKDIR}/source/cube ${D}${sbindir}
+    install -m755 ${UNPACKDIR}/source/nctl ${D}${sbindir}
 
     install -d ${D}${sbindir}/c3-cmds
-    install -m755 ${WORKDIR}/source/c3-cmds/* ${D}${sbindir}/c3-cmds
-    install -m755 ${WORKDIR}/source/c3-construct ${D}${sbindir}
+    install -m755 ${UNPACKDIR}/source/c3-cmds/* ${D}${sbindir}/c3-cmds
+    install -m755 ${UNPACKDIR}/source/c3-construct ${D}${sbindir}
 
     # alias "cube" as "c3"
     (
@@ -50,17 +50,17 @@ do_install() {
     )
 
     # device manamage support
-    install -m755 ${WORKDIR}/source/cube-device ${D}${sbindir}
+    install -m755 ${UNPACKDIR}/source/cube-device ${D}${sbindir}
     install -d ${D}${sysconfdir}/udev/scripts
     install -d ${D}${sysconfdir}/udev/rules.d
     install -d ${D}${sysconfdir}/cube-device
-    install -m755 ${WORKDIR}/source/cube-device.sh ${D}${sysconfdir}/udev/scripts
-    install -m644 ${WORKDIR}/source/13-cube-device.rules ${D}${sysconfdir}/udev/rules.d
-    install -m644 ${WORKDIR}/source/cube-device-functions ${D}${sysconfdir}/cube-device
+    install -m755 ${UNPACKDIR}/source/cube-device.sh ${D}${sysconfdir}/udev/scripts
+    install -m644 ${UNPACKDIR}/source/13-cube-device.rules ${D}${sysconfdir}/udev/rules.d
+    install -m644 ${UNPACKDIR}/source/cube-device-functions ${D}${sysconfdir}/cube-device
 
     install -d ${D}${datadir}/bash-completion
     install -d ${D}${datadir}/bash-completion/completions
-    install -m644 ${WORKDIR}/source/c3-completions ${D}${datadir}/bash-completion/completions/c3
+    install -m644 ${UNPACKDIR}/source/c3-completions ${D}${datadir}/bash-completion/completions/c3
 }
 
 PACKAGES =+ "overc-device-utils"

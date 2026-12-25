@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Scott Kamp <scottk@optimcloud.com>
+Date: Fri, 25 Dec 2026 18:30:00 +0700
+Subject: [PATCH] netif: include sys/wait.h and path.h
+
+netif.c calls waitpid() and on_path() without their declarations;
+GCC 14+ treats implicit declarations as errors, which breaks the
+build with the wrynose cross toolchain.
+
+Upstream-Status: Pending
+---
+--- a/src/netif.c
++++ b/src/netif.c
+@@ -37,9 +37,11 @@
+ #include <linux/rtnetlink.h>
+ #include <linux/veth.h>
+ #include <sys/stat.h>
++#include <sys/wait.h>
+ #include <errno.h>
+ 
+ #include "ut/utlist.h"
++#include "path.h"
+ 
+ #include "netif.h"
+ #include "nl.h"

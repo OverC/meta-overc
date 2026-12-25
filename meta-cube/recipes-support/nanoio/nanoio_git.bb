@@ -21,7 +21,6 @@ RDEPENDS:${PN} += "nanomsg"
 
 PARALLEL_MAKE = ""
 
-S = "${WORKDIR}/git"
 
 EXTRA_OEMAKE = " \
     prefix="${prefix}" \
@@ -48,3 +47,7 @@ FILES:${PN} = "\
     ${bindir}/nanowrite \
     ${libdir}/libnanoio.so* \
 "
+
+# Legacy C code: GCC 15 (gnu23 default) turns K&R-era declarations and
+# pointer mismatches into hard errors. Keep these building.
+CFLAGS += "-std=gnu11 -Wno-error=implicit-function-declaration -Wno-error=int-conversion -Wno-error=implicit-int -Wno-error=incompatible-pointer-types -Wno-error=return-mismatch"

@@ -22,7 +22,7 @@ LIC_FILES_CHKSUM = "file://GPL;md5=ebf4e8b49780ab187d51bd26aaa022c6"
 SRC_URI[md5sum] = "f1564f81ed5f8bacb7e041edc71d5347"
 SRC_URI[sha256sum] = "734a3883158ec3d180cf6538d8bd7f685ce641d2cdef657aa0038f76e79a54a0"
 
-S = "${WORKDIR}/${PN}-${PV}"
+S = "${UNPACKDIR}/${PN}-${PV}"
 
 inherit autotools-brokensep
 
@@ -43,3 +43,7 @@ do_compile:prepend () {
 do_install:append () {
 	rm -f ${D}${sysconfdir}/mime.types
 }
+
+# Legacy C code: GCC 15 (gnu23 default) turns K&R-era declarations and
+# pointer mismatches into hard errors. Keep these building.
+CFLAGS += "-std=gnu11 -Wno-error=implicit-function-declaration -Wno-error=int-conversion -Wno-error=implicit-int -Wno-error=incompatible-pointer-types -Wno-error=return-mismatch"

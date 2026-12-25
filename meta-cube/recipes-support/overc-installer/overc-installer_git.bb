@@ -10,7 +10,6 @@ SRC_URI = " \
     file://git/COPYING \
 "
 
-S = "${WORKDIR}/git"
 
 do_install() {
 	mkdir -p ${D}/opt/${BPN}/

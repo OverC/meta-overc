@@ -30,13 +30,13 @@ SRC_URI = " \
     file://source/dhclient-script.container \
 "
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 do_install() {
     install -d ${D}/${sysconfdir}/overc-conf
-    install -m 755 ${WORKDIR}/source/overc-conf.sh ${D}/${sysconfdir}/overc-conf/
+    install -m 755 ${UNPACKDIR}/source/overc-conf.sh ${D}/${sysconfdir}/overc-conf/
     install -d ${D}/${sysconfdir}/overc-conf/overc-conf.d
-    install -m 755 ${WORKDIR}/source/overc-conf.d/systemid-set.sh ${D}/${sysconfdir}/overc-conf/overc-conf.d/
+    install -m 755 ${UNPACKDIR}/source/overc-conf.d/systemid-set.sh ${D}/${sysconfdir}/overc-conf/overc-conf.d/
 
     #to create an empty system-id file to tell overc-installer
     #to bind mount it to dom0/cube-desktop to share one system
@@ -45,18 +45,18 @@ do_install() {
 
     # systemd services
     install -d ${D}${systemd_unitdir}/system
-    install -m 0644 ${WORKDIR}/source/overc-conftools.service ${D}${systemd_unitdir}/system/
+    install -m 0644 ${UNPACKDIR}/source/overc-conftools.service ${D}${systemd_unitdir}/system/
 
     install -d ${D}/${libexecdir}/oci/hooks.d/
     install -d ${D}/${libexecdir}/cube/hooks.d/
-    install -m 755 ${WORKDIR}/source/cube-admin ${D}/${libexecdir}/cube/hooks.d/
-    install -m 755 ${WORKDIR}/source/cube-network ${D}/${libexecdir}/cube/hooks.d/
-    install -m 755 ${WORKDIR}/source/cube-netconfig ${D}/${libexecdir}/cube/hooks.d/
-    install -m 755 ${WORKDIR}/source/oci-device ${D}/${libexecdir}/oci/hooks.d/
+    install -m 755 ${UNPACKDIR}/source/cube-admin ${D}/${libexecdir}/cube/hooks.d/
+    install -m 755 ${UNPACKDIR}/source/cube-network ${D}/${libexecdir}/cube/hooks.d/
+    install -m 755 ${UNPACKDIR}/source/cube-netconfig ${D}/${libexecdir}/cube/hooks.d/
+    install -m 755 ${UNPACKDIR}/source/oci-device ${D}/${libexecdir}/oci/hooks.d/
 
     install -d ${D}${sbindir}
-    install -m755 ${WORKDIR}/source/dhclient-script.container ${D}${sbindir}
-    install -m755 ${WORKDIR}/source/c3-ipcfg ${D}${sbindir}
+    install -m755 ${UNPACKDIR}/source/dhclient-script.container ${D}${sbindir}
+    install -m755 ${UNPACKDIR}/source/c3-ipcfg ${D}${sbindir}
 }
 
 RDEPENDS:${PN} += " \

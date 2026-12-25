@@ -19,6 +19,7 @@ dtach -N /tmp/aa -r none -w -W 10 -T -C -q \
    (sleep 0.1 ; dtach -a /tmp/aa -q -C -T < /dev/null)
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  attach.c | 17 ++++++++++++-----
  dtach.h  |  1 +

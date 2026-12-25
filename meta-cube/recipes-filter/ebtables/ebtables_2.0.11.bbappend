@@ -6,5 +6,5 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 SRC_URI += "file://if_ether.h"
 
 do_compile:prepend() {
-    cp ${WORKDIR}/if_ether.h ${S}/include/linux/.
+    cp ${UNPACKDIR}/if_ether.h ${S}/include/linux/.
 }

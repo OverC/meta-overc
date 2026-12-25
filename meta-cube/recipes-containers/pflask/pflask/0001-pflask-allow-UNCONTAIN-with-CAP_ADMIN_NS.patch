@@ -11,6 +11,7 @@ the ability to uncontain themselves. This will become an optional flag
 in the future.
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  src/cmdline.c |   19 ++++++++++++++++++-
  src/cmdline.h |    3 +++

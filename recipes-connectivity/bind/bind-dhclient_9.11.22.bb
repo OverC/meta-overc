@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://COPYRIGHT;md5=bf39058a7f64b2a934ce14dc9ec1dd45"
 DEPENDS = "openssl libcap zlib"
 
 PACKAGE_FETCH_NAME = "bind"
-S = "${WORKDIR}/${PACKAGE_FETCH_NAME}-${PV}"
+S = "${UNPACKDIR}/${PACKAGE_FETCH_NAME}-${PV}"
 
 SRC_URI = "https://ftp.isc.org/isc/bind9/${PV}/${PACKAGE_FETCH_NAME}-${PV}.tar.gz \
            file://conf.patch \
@@ -96,15 +96,15 @@ do_install:append() {
 
 	# # Install systemd related files
 	# install -d ${D}${sbindir}
-	# install -m 755 ${WORKDIR}/generate-rndc-key.sh ${D}${sbindir}
+	# install -m 755 ${UNPACKDIR}/generate-rndc-key.sh ${D}${sbindir}
 	# install -d ${D}${systemd_unitdir}/system
-	# install -m 0644 ${WORKDIR}/named.service ${D}${systemd_unitdir}/system
+	# install -m 0644 ${UNPACKDIR}/named.service ${D}${systemd_unitdir}/system
 	# sed -i -e 's,@BASE_BINDIR@,${base_bindir},g' \
 	#        -e 's,@SBINDIR@,${sbindir},g' \
 	#        ${D}${systemd_unitdir}/system/named.service
 
 	# install -d ${D}${sysconfdir}/default
-	# install -m 0644 ${WORKDIR}/bind9 ${D}${sysconfdir}/default
+	# install -m 0644 ${UNPACKDIR}/bind9 ${D}${sysconfdir}/default
 
 	# if ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'true', 'false', d)}; then
 	# 	install -d ${D}${sysconfdir}/tmpfiles.d

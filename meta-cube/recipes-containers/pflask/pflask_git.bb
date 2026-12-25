@@ -21,6 +21,7 @@ SRC_URI = "git://github.com/ghedo/pflask.git;;branch=master;protocol=https \
            file://0001-pflask-add-hook-support.patch \
 	   file://0001-pflask-attach-Terminate-attach-when-the-parent-pflas.patch \
 	   file://0001-machined-interface-Use-RegisterMachine-instead-of-Cr.patch \
+	   file://0001-netif-include-path.h-for-on_path-declaration.patch \
 	"
 
 SRCREV="38a7de2d6353d62ce325a5b1f0075adf76fe982c"
@@ -30,7 +31,6 @@ RDEPENDS:${PN} = "bash"
 
 inherit pkgconfig
 
-S = "${WORKDIR}/git"
 
 PACKAGECONFIG ??= "dbus"
 PACKAGECONFIG[dbus] = ",, dbus, dbus"
@@ -46,8 +46,8 @@ EXTRA_OEMAKE = "\
 
 # we copy our build parts into the upstream project
 do_configure:prepend () {
-        cp ${WORKDIR}/Makefile ${S}
-        cp ${WORKDIR}/pflask.mk ${S}
+        cp ${UNPACKDIR}/Makefile ${S}
+        cp ${UNPACKDIR}/pflask.mk ${S}
 }
 
 do_compile() {

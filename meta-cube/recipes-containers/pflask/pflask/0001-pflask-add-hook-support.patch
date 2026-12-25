@@ -30,6 +30,7 @@ will replace %s before calling the hook, otherwise, they will be added
 to the end of the hook + arguments.
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@windriver.com>
+Upstream-Status: Pending
 ---
  src/cmdline.c |  30 +++++++++++++++
  src/cmdline.h |   6 +++

@@ -8,6 +8,7 @@ don't want the tools to install by default and we don't want a
 warning if they aren't available.
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@windriver.com>
+Upstream-Status: Pending
 ---
  udocker.py | 16 ++++++++++------
  1 file changed, 10 insertions(+), 6 deletions(-)
