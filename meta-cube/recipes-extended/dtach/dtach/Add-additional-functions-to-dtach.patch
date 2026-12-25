@@ -8,6 +8,7 @@ Subject: [PATCH] Add additional functions to dtach
 -W <#> Terminate the server if a client doesn't connect in # seconds
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  attach.c |  8 +++++---
  dtach.h  |  1 +

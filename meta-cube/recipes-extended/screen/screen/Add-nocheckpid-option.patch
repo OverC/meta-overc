@@ -15,6 +15,7 @@ context.
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
 
+Upstream-Status: Pending
 ---
  attacher.c   | 17 +++++++++++------
  doc/screen.1 |  7 +++++++

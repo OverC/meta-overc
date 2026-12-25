@@ -16,6 +16,7 @@ restrictions/permissions/responsibilities that come with this
 capability.
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  kernel/cred.c |   21 +++++++++++++++++++++
  1 file changed, 21 insertions(+)

@@ -13,6 +13,7 @@ responsibility of the tools inside this special privileged container
 to make proper use of setns() and the CLONE_PARENT flag.
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  doc/lxc.container.conf.sgml.in | 15 +++++++++++++++
  src/lxc/conf.h                 |  5 +++++

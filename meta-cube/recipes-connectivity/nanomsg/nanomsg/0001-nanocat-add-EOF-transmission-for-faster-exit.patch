@@ -4,6 +4,7 @@ Date: Fri, 26 May 2017 14:25:53 -0400
 Subject: [PATCH] nanocat: add EOF transmission for faster exit
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@windriver.com>
+Upstream-Status: Pending
 ---
  tools/nanocat.c | 157 +++++++++++++++++++++++++++++++++++---------------------
  1 file changed, 98 insertions(+), 59 deletions(-)

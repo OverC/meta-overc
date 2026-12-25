@@ -19,6 +19,7 @@ space
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
 Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
+Upstream-Status: Pending
 ---
  include/uapi/linux/capability.h |  5 ++-
  kernel/exit.c                   | 23 ++++++++++

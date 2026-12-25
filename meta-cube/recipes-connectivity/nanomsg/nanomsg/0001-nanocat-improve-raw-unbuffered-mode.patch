@@ -8,6 +8,7 @@ a nanocat pair, we need to trap/tweak more settings in nanocat
 and put the terminal into a full raw mode while we run.
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@windriver.com>
+Upstream-Status: Pending
 ---
  tools/nanocat.c | 9 +++++++++
  1 file changed, 9 insertions(+)
