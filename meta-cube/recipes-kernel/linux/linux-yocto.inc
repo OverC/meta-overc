@@ -12,10 +12,10 @@ SRC_URI += "file://xt-checksum.scc \
             file://virt.scc \
             file://k8s.scc \
             "
-# uncontain.scc carries two out-of-tree kernel patches written against
-# 5.4; they do not apply to 6.6. Disabled for the scarthgap port until
-# the patches are rebased.
-#SRC_URI:append = "${@bb.utils.contains('DISTRO', 'overc', 'file://uncontain.scc', '', d )}"
+# uncontain.scc carries the OverC CAP_ADMIN_NS / setns(CLONE_PARENT) escape
+# mechanism; the two kernel patches were rebased onto 6.6.162 (nsset install
+# API, copy_creds tail) and apply cleanly.
+SRC_URI:append = " ${@bb.utils.contains('DISTRO', 'overc', 'file://uncontain.scc', '', d )}"
 
 KERNEL_FEATURES:append = " features/kvm/qemu-kvm-enable.scc"
 KERNEL_FEATURES:append = " features/nfsd/nfsd-enable.scc"
