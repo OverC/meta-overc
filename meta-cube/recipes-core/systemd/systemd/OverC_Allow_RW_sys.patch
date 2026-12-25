@@ -9,36 +9,46 @@ needs to be turned off as if /sys was RO.
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
 Signed-off-by: Mark Asselstine <mark.asselstine@windriver.com>
 
-Rebased for systemd 255 (scarthgap): upstream removed
 device_supported() in favor of udev_available() (commit f374631a56
 "core/device: use udev_available()"), so the container check moved
 there. Semantics unchanged: $container set -> device units off.
 Upstream-Status: Pending
 ---
+Rebased for systemd 259.5 (wrynose): cache variable renamed
+cached_udev_availability upstream and isempty() dropped; container
+check re-homed in udev_available() with the emptiness test inlined.
+Semantics unchanged: $container set -> device units off.
+cached_udev_availability upstream; container check re-homed there.
+Semantics unchanged: $container set -> device units off.
  src/shared/udev-util.c | 8 ++++++++
  1 file changed, 8 insertions(+)
 
 --- a/src/shared/udev-util.c
 +++ b/src/shared/udev-util.c
-@@ -2,6 +2,7 @@
- 
+2026-12-25 17:02:22.095308256 +0700
++++ /home/dingo/ssd-tgz/p52/dingo/overc-wrynose/build/tmp/work/core2-64-overc-linux/systemd/259.5/sources/systemd-259.5/src/shared/udev-util.c	2026-12-25 17:02:34.991163716 +0700
+@@ -3,6 +3,7 @@
  #include <ctype.h>
- #include <errno.h>
-+#include <stdlib.h>
+ #include <time.h>
  #include <unistd.h>
++#include <stdlib.h>
  
- #include "alloc-util.h"
-@@ -380,6 +381,13 @@
-         if (cache >= 0)
-                 return cache;
+ #include "sd-event.h"
+ #include "sd-id128.h"
+@@ -401,6 +402,16 @@
+         if (cached_udev_availability >= 0)
+                 return cached_udev_availability;
  
 +        /* OverC: privileged containers get a read-write /sys, but device
 +         * units must stay off inside containers (the old device_supported()
 +         * container check, re-homed here after upstream replaced it with
-+         * udev_available()). */
-+        if (!isempty(getenv("container")))
-+                return (cache = 0);
++         * udev_available()). systemd 259 dropped isempty(); inlined. */
++        {
++                const char *container_env = getenv("container");
++                if (container_env && container_env[0] != '\0')
++                        return (cached_udev_availability = 0);
++        }
 +
-         return (cache = (path_is_read_only_fs("/sys/") <= 0));
+         return (cached_udev_availability = (path_is_read_only_fs("/sys/") <= 0));
  }
  

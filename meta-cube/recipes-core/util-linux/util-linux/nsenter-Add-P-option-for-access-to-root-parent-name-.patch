@@ -13,21 +13,24 @@ Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
 Upstream-Status: Pending
 Signed-off-by: Hongxu Jia <hongxu.jia@windriver.com>
 ---
+* [Rebased onto util-linux 2.41.6 (wrynose): nsenter.c restructured
+  (do_setns helper + namespace_file array). Semantics unchanged.]
  sys-utils/nsenter.c | 21 ++++++++++++++++++---
  1 file changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/sys-utils/nsenter.c b/sys-utils/nsenter.c
 --- a/sys-utils/nsenter.c
 +++ b/sys-utils/nsenter.c
-@@ -89,6 +89,7 @@
- 	fputs(_(" -i, --ipc[=<file>]     enter System V IPC namespace\n"), out);
+2026-12-25 17:01:54.028000533 +0700
++++ /home/dingo/ssd-tgz/p52/dingo/overc-wrynose/build/tmp/work/x86_64-linux/util-linux-native/2.41.6/sources/util-linux-2.41.6/sys-utils/nsenter.c	2026-12-25 17:01:54.028621305 +0700
+@@ -98,6 +98,7 @@
  	fputs(_(" -n, --net[=<file>]     enter network namespace\n"), out);
+ 	fputs(_(" -N, --net-socket <fd>  enter socket's network namespace (use with --target)\n"), out);
  	fputs(_(" -p, --pid[=<file>]     enter pid namespace\n"), out);
 +	fputs(_(" -P  --parent           enter parent name space\n"), out);
  	fputs(_(" -C, --cgroup[=<file>]  enter cgroup namespace\n"), out);
  	fputs(_(" -U, --user[=<file>]    enter user namespace\n"), out);
- 	fputs(_(" -T, --time[=<file>]    enter time namespace\n"), out);
-@@ -112,6 +113,7 @@
+ 	fputs(_("     --user-parent      enter parent user namespace\n"), out);
+@@ -124,6 +125,7 @@
  }
  
  static pid_t namespace_target_pid = 0;
@@ -35,7 +38,25 @@ diff --git a/sys-utils/nsenter.c b/sys-utils/nsenter.c
  static int root_fd = -1;
  static int wd_fd = -1;
  static int env_fd = -1;
-@@ -211,7 +213,16 @@
+@@ -271,7 +273,7 @@
+ 			if (n->fd < 0)
+ 				ns |= n->nstype;
+ 		}
+-		if (ns && do_setns(pid_fd, ns, NULL, ignore_errors) == 0)
++		if (ns && do_setns(pid_fd, ns | use_parent_ns, NULL, ignore_errors) == 0)
+ 			disable_namespaces(ns);
+ 	}
+ 
+@@ -279,7 +281,7 @@
+ 	while ((n = next_enabled_nsfile(n, namespaces))) {
+ 		if (n->fd < 0)
+ 			continue;
+-		if (do_setns(n->fd, n->nstype, n->name, ignore_errors) == 0)
++		if (do_setns(n->fd, n->nstype | use_parent_ns, n->name, ignore_errors) == 0)
+ 			disable_nsfile(n);
+ 	}
+ }
+@@ -474,7 +476,15 @@
  		return;
  
  	for (;;) {
@@ -49,43 +70,33 @@ diff --git a/sys-utils/nsenter.c b/sys-utils/nsenter.c
 +			ret = waitpid(-1, &status, WUNTRACED);
 +		else
 +			ret = waitpid(child, &status, WUNTRACED);
-+
  		if ((ret == child) && (WIFSTOPPED(status))) {
  			/* The child suspended so suspend us as well */
  			kill(getpid(), SIGSTOP);
-@@ -244,6 +255,7 @@
- 		{ "ipc", optional_argument, NULL, 'i' },
+@@ -510,6 +520,7 @@
  		{ "net", optional_argument, NULL, 'n' },
+ 		{ "net-socket", required_argument, NULL, 'N' },
  		{ "pid", optional_argument, NULL, 'p' },
 +		{ "parent", no_argument, NULL, 'P' },
  		{ "user", optional_argument, NULL, 'U' },
  		{ "cgroup", optional_argument, NULL, 'C' },
  		{ "time", optional_argument, NULL, 'T' },
-@@ -285,7 +297,7 @@
+@@ -556,7 +567,7 @@
  	close_stdout_atexit();
  
  	while ((c =
--		getopt_long(argc, argv, "+ahVt:m::u::i::n::p::C::U::T::S:G:r::w::W::eFZ",
-+		getopt_long(argc, argv, "+ahVt:m::u::i::nPp::C::U::T::S:G:r::w::W::eFZ",
+-		getopt_long(argc, argv, "+ahVt:m::u::i::n::N:p::C::U::T::S:G:r::w::W::ecFZ",
++		getopt_long(argc, argv, "+ahVt:m::u::i::n::N:PPp::C::U::T::S:G:r::w::W::ecFZ",
  			    longopts, NULL)) != -1) {
  
  		err_exclusive_options(c, longopts, excl, excl_st);
-@@ -334,6 +346,9 @@
- 			else
- 				namespaces |= CLONE_NEWCGROUP;
+@@ -585,6 +596,9 @@
+ 			sock_fd = str2num_or_err(optarg, 10, _("failed to parse file descriptor"),
+ 						 0, INT_MAX);
  			break;
 +		case 'P':
 +			use_parent_ns = CLONE_PARENT;
 +			break;
- 		case 'U':
- 			if (optarg)
- 				open_namespace_fd(CLONE_NEWUSER, optarg);
-@@ -476,7 +491,7 @@
- 				continue;
- 			if (nsfile->nstype == CLONE_NEWPID && do_fork == -1)
- 				do_fork = 1;
--			if (setns(nsfile->fd, nsfile->nstype)) {
-+			if (setns(nsfile->fd, nsfile->nstype | use_parent_ns)) {
- 				if (pass != 0)
- 					err(EXIT_FAILURE,
- 					    _("reassociate to namespace '%s' failed"),
+ 		case 'p':
+ 			enable_namespace(CLONE_NEWPID, optarg);
+ 			break;
