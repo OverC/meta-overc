@@ -11,7 +11,7 @@ SRC_URI = "file://COPYING \
 	file://screen-getty@.service \
 	"
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 FILES:${PN} += "${systemd_unitdir}"
 

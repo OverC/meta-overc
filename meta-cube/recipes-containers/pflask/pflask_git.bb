@@ -30,7 +30,6 @@ RDEPENDS:${PN} = "bash"
 
 inherit pkgconfig
 
-S = "${WORKDIR}/git"
 
 PACKAGECONFIG ??= "dbus"
 PACKAGECONFIG[dbus] = ",, dbus, dbus"

@@ -30,7 +30,7 @@ SRC_URI = " \
     file://source/dhclient-script.container \
 "
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 do_install() {
     install -d ${D}/${sysconfdir}/overc-conf

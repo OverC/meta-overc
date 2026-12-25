@@ -13,7 +13,6 @@ GO_IMPORT = "import"
 
 TARGET_CC_ARCH += "${LDFLAGS}"
 
-S = "${WORKDIR}/git"
 
 inherit go
 inherit goarch

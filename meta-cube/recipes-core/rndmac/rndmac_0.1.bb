@@ -13,7 +13,7 @@ SRC_URI = "file://LICENSE.GPL2 \
 	file://siphash24.h \
 	file://rndmac.service"
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 FILES:${PN} += "${systemd_unitdir}/system/rndmac.service"
 

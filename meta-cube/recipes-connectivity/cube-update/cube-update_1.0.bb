@@ -20,7 +20,7 @@ SRC_URI += " \
 	file://system_newer.sh \
 	"
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 inherit autotools update-rc.d systemd
 
