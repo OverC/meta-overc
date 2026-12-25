@@ -21,7 +21,6 @@ RDEPENDS:${PN} += "nanomsg"
 
 PARALLEL_MAKE = ""
 
-S = "${WORKDIR}/git"
 
 EXTRA_OEMAKE = " \
     prefix="${prefix}" \

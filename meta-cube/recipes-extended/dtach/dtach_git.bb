@@ -22,7 +22,6 @@ SRCREV = "7acac922770597f5da5df7b290078770d20dac32"
 
 inherit autotools
 
-S = "${WORKDIR}/git"
 
 do_install() {
 	install -d ${D}${bindir}

@@ -10,7 +10,7 @@ FILES:${PN} += "${sysconfdir}/pam.d/"
 do_install:append() {
 	install -d ${D}${sysconfdir}
 	install -d ${D}${sysconfdir}/pam.d
-	for f in ${WORKDIR}/pam.d/*
+	for f in ${UNPACKDIR}/pam.d/*
 	do
 		install -m 644 $f ${D}${sysconfdir}/pam.d
 	done

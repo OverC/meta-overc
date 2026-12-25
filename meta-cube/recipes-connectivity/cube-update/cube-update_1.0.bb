@@ -47,22 +47,22 @@ ServiceExecuteTime ?= "*-*-* 02:30:00"
 do_install () {
 	# cube-update service:
 	install -d -m 0755 ${D}${sysconfdir}/cube-update
-	install -m 0555 ${WORKDIR}/config.default ${D}${sysconfdir}/cube-update/config.default
-	install -m 0555 ${WORKDIR}/cubeupdated ${D}${sysconfdir}/cube-update/cubeupdated
-	install -m 0555 ${WORKDIR}/cubepkgcheck ${D}${sysconfdir}/cube-update/cubepkgcheck
+	install -m 0555 ${UNPACKDIR}/config.default ${D}${sysconfdir}/cube-update/config.default
+	install -m 0555 ${UNPACKDIR}/cubeupdated ${D}${sysconfdir}/cube-update/cubeupdated
+	install -m 0555 ${UNPACKDIR}/cubepkgcheck ${D}${sysconfdir}/cube-update/cubepkgcheck
 	install -d -m 0755 ${D}${bindir}
-	install -m 0555 ${WORKDIR}/system_newer.sh ${D}${bindir}/system_newer.sh
+	install -m 0555 ${UNPACKDIR}/system_newer.sh ${D}${bindir}/system_newer.sh
 
 	if ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'true', 'false', d)}; then
 	    # systemd:
 	    install -d -m 0755 ${D}${systemd_unitdir}/system
 	    install -d -m 0755 ${D}${systemd_unitdir}/system/multi-user.target.wants
-	    install -m 0644 ${WORKDIR}/cube-update.service ${D}${systemd_unitdir}/system/cube-update.service
-	    install -m 0644 ${WORKDIR}/cube-update.timer ${D}${systemd_unitdir}/system/cube-update.timer
+	    install -m 0644 ${UNPACKDIR}/cube-update.service ${D}${systemd_unitdir}/system/cube-update.service
+	    install -m 0644 ${UNPACKDIR}/cube-update.timer ${D}${systemd_unitdir}/system/cube-update.timer
 	    sed -i -e "s/^OnCalendar=.*$/OnCalendar=${ServiceExecuteTime}/" ${D}${systemd_unitdir}/system/cube-update.timer
 	else
 	    # sysvinit:
 	    install -d -m 0755 ${D}${sysconfdir}/init.d
-	    install -m 0555 ${WORKDIR}/cubeupdated ${D}${sysconfdir}/init.d/cubeupdated
+	    install -m 0555 ${UNPACKDIR}/cubeupdated ${D}${sysconfdir}/init.d/cubeupdated
 	fi
 }

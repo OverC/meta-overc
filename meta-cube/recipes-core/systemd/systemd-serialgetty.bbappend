@@ -17,7 +17,7 @@ do_install:append() {
 		default_baudrate=115200
 		install -d ${D}${systemd_unitdir}/system/
 		install -d ${D}${sysconfdir}/systemd/system/getty.target.wants/
-		install -m 0644 ${WORKDIR}/serial-getty@.service ${D}${systemd_unitdir}/system/
+		install -m 0644 ${UNPACKDIR}/serial-getty@.service ${D}${systemd_unitdir}/system/
 		sed -i -e s/\@BAUDRATE\@/$default_baudrate/g ${D}${systemd_unitdir}/system/serial-getty@.service
 	fi
 

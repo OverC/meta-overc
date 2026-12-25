@@ -45,8 +45,8 @@ EXTRA_OEMAKE = "\
 
 # we copy our build parts into the upstream project
 do_configure:prepend () {
-        cp ${WORKDIR}/Makefile ${S}
-        cp ${WORKDIR}/pflask.mk ${S}
+        cp ${UNPACKDIR}/Makefile ${S}
+        cp ${UNPACKDIR}/pflask.mk ${S}
 }
 
 do_compile() {

@@ -16,8 +16,8 @@ SYSTEMD_AUTO_ENABLE:${PN} = "enable"
 
 do_install() {
     install -d ${D}${systemd_system_unitdir}
-    install -m 0644 ${WORKDIR}/container-shutdown-notifier.service ${D}/${systemd_system_unitdir}
+    install -m 0644 ${UNPACKDIR}/container-shutdown-notifier.service ${D}/${systemd_system_unitdir}
 
     install -d ${D}${base_sbindir}
-    install -m 0744 ${WORKDIR}/container-shutdown-notifier ${D}${base_sbindir}
+    install -m 0744 ${UNPACKDIR}/container-shutdown-notifier ${D}${base_sbindir}
 }
