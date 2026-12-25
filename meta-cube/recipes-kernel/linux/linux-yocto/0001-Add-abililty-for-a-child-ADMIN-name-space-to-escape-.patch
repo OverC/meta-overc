@@ -21,6 +21,7 @@ Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
 Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
 Upstream-Status: Pending
 ---
+* [Rebased onto linux-yocto 6.18.59 (wrynose). Semantics unchanged.]
  include/uapi/linux/capability.h |  5 ++-
  kernel/exit.c                   | 23 ++++++++++
  kernel/fork.c                   |  7 +++
@@ -32,10 +33,10 @@ Upstream-Status: Pending
  is file-local in 6.6); cred.c block re-inserted at copy_creds tail. Semantics unchanged.]
 
 diff --git a/include/uapi/linux/capability.h b/include/uapi/linux/capability.h
-index 5bb906098697..2c9fca5eae06 100644
+index ea5a0899ecf0..9bf9f314ff87 100644
 --- a/include/uapi/linux/capability.h
 +++ b/include/uapi/linux/capability.h
-@@ -417,8 +417,11 @@ struct vfs_ns_cap_data {
+@@ -419,8 +419,11 @@ struct vfs_ns_cap_data {
  /* Allow writing to ns_last_pid */
  
  #define CAP_CHECKPOINT_RESTORE	40
@@ -49,10 +50,10 @@ index 5bb906098697..2c9fca5eae06 100644
  #define cap_valid(x) ((x) >= 0 && (x) <= CAP_LAST_CAP)
  
 diff --git a/kernel/exit.c b/kernel/exit.c
-index e2dae48578d9..4f5eb06a1fed 100644
+index 4dac7d188d74..db27d1e91494 100644
 --- a/kernel/exit.c
 +++ b/kernel/exit.c
-@@ -137,6 +137,22 @@ static void __unhash_process(struct task_struct *p, bool group_dead)
+@@ -153,6 +153,22 @@ static void __unhash_process(struct release_task_post *post, struct task_struct
  	list_del_rcu(&p->thread_node);
  }
  
@@ -75,7 +76,7 @@ index e2dae48578d9..4f5eb06a1fed 100644
  /*
   * This function expects the tasklist_lock write-locked.
   */
-@@ -1111,6 +1127,9 @@ static int wait_task_zombie(struct wait_opts *wo, struct task_struct *p)
+@@ -1184,6 +1200,9 @@ static int wait_task_zombie(struct wait_opts *wo, struct task_struct *p)
  	uid_t uid = from_kuid_munged(current_user_ns(), task_uid(p));
  	struct waitid_info *infop;
  
@@ -85,7 +86,7 @@ index e2dae48578d9..4f5eb06a1fed 100644
  	if (!likely(wo->wo_flags & WEXITED))
  		return 0;
  
-@@ -1310,6 +1329,8 @@ static int wait_task_stopped(struct wait_opts *wo,
+@@ -1379,6 +1398,8 @@ static int wait_task_stopped(struct wait_opts *wo,
  	 */
  	get_task_struct(p);
  	pid = task_pid_vnr(p);
@@ -94,7 +95,7 @@ index e2dae48578d9..4f5eb06a1fed 100644
  	why = ptrace ? CLD_TRAPPED : CLD_STOPPED;
  	read_unlock(&tasklist_lock);
  	sched_annotate_sleep();
-@@ -1360,6 +1381,8 @@ static int wait_task_continued(struct wait_opts *wo, struct task_struct *p)
+@@ -1429,6 +1450,8 @@ static int wait_task_continued(struct wait_opts *wo, struct task_struct *p)
  	spin_unlock_irq(&p->sighand->siglock);
  
  	pid = task_pid_vnr(p);
@@ -104,10 +105,10 @@ index e2dae48578d9..4f5eb06a1fed 100644
  	read_unlock(&tasklist_lock);
  	sched_annotate_sleep();
 diff --git a/kernel/fork.c b/kernel/fork.c
-index 25a54d303565..5754fd7e5139 100644
+index 7be5736d44c7..ebcde96e3a2e 100644
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -2933,6 +2933,13 @@ pid_t kernel_clone(struct kernel_clone_args *args)
+@@ -2622,6 +2622,13 @@ pid_t kernel_clone(struct kernel_clone_args *args)
  
  	pid = get_task_pid(p, PIDTYPE_PID);
  	nr = pid_vnr(pid);
@@ -122,7 +123,7 @@ index 25a54d303565..5754fd7e5139 100644
  	if (clone_flags & CLONE_PARENT_SETTID)
  		put_user(nr, args->parent_tid);
 diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-index 15781acaac1c..2e1f49756743 100644
+index 6ce76a0278ab..f9ad0b8de9fe 100644
 --- a/kernel/nsproxy.c
 +++ b/kernel/nsproxy.c
 @@ -13,6 +13,9 @@
@@ -135,7 +136,7 @@ index 15781acaac1c..2e1f49756743 100644
  #include <linux/mnt_namespace.h>
  #include <linux/utsname.h>
  #include <linux/pid_namespace.h>
-@@ -543,6 +546,24 @@ static void commit_nsset(struct nsset *nsset)
+@@ -533,6 +536,24 @@ static void commit_nsset(struct nsset *nsset)
  	nsset->nsproxy = NULL;
  }
  
@@ -159,9 +160,9 @@ index 15781acaac1c..2e1f49756743 100644
 +
  SYSCALL_DEFINE2(setns, int, fd, int, flags)
  {
- 	struct fd f = fdget(fd);
-@@ -553,6 +574,91 @@ SYSCALL_DEFINE2(setns, int, fd, int, flags)
- 	if (!f.file)
+ 	CLASS(fd, f)(fd);
+@@ -543,6 +564,91 @@ SYSCALL_DEFINE2(setns, int, fd, int, flags)
+ 	if (fd_empty(f))
  		return -EBADF;
  
 +	/*
@@ -249,6 +250,6 @@ index 15781acaac1c..2e1f49756743 100644
 +		return err;
 +	}
 +
- 	if (proc_ns_file(f.file)) {
- 		ns = get_proc_ns(file_inode(f.file));
- 		if (flags && (ns->ops->type != flags))
+ 	if (proc_ns_file(fd_file(f))) {
+ 		ns = get_proc_ns(file_inode(fd_file(f)));
+ 		if (flags && (ns->ns_type != flags))

@@ -18,6 +18,7 @@ capability.
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
 Upstream-Status: Pending
 ---
+* [Rebased onto linux-yocto 6.18.59 (wrynose). Semantics unchanged.]
  kernel/cred.c |   21 +++++++++++++++++++++
  1 file changed, 21 insertions(+)
 
@@ -25,9 +26,11 @@ Upstream-Status: Pending
  copy_creds() (before cred installation), which moved with 6.6 cred lifecycle
  changes. Semantics unchanged.]
 
+diff --git a/kernel/cred.c b/kernel/cred.c
+index dbf6b687dc5c..68c32245b047 100644
 --- a/kernel/cred.c
 +++ b/kernel/cred.c
-@@ -337,6 +337,28 @@ int copy_creds(struct task_struct *p, unsigned long clone_flags)
+@@ -341,6 +341,28 @@ int copy_creds(struct task_struct *p, u64 clone_flags)
  	}
  #endif
  
