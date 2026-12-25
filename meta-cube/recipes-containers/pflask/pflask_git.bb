@@ -8,6 +8,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=c2cd5f772e6f9b401d92014b0d1ebccd"
 SRC_URI = "git://github.com/ghedo/pflask.git;;branch=master;protocol=https \
            file://Makefile \
            file://pflask.mk \
+           file://0001-netif-include-path.h-for-on_path-declaration.patch \
            file://0001-pflask-add-pivot_root-support.patch \
            file://0001-pty-add-retry-for-read-errors.patch \
            file://0001-pflask-allow-UNCONTAIN-with-CAP_ADMIN_NS.patch \
