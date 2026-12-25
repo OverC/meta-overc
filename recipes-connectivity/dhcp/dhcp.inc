@@ -44,6 +44,9 @@ INITSCRIPT_NAME:dhcp-server = "dhcp-server"
 INITSCRIPT_PARAMS:dhcp-server = "defaults"
 
 CFLAGS += "-D_GNU_SOURCE"
+# 4.4.2-P1 is K&R-era C; GCC 15 defaults to gnu23 where old-style
+# declarations and pointer mismatches are errors. Keep it building.
+CFLAGS += "-std=gnu11 -Wno-error=implicit-function-declaration -Wno-error=int-conversion -Wno-error=implicit-int -Wno-error=incompatible-pointer-types -Wno-error=return-mismatch"
 EXTRA_OECONF = "--with-srv-lease-file=${localstatedir}/lib/dhcp/dhcpd.leases \
                 --with-srv6-lease-file=${localstatedir}/lib/dhcp/dhcpd6.leases \
                 --with-cli-lease-file=${localstatedir}/lib/dhcp/dhclient.leases \
