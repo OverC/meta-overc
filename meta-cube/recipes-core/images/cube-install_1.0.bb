@@ -11,11 +11,16 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 PACKAGE_EXCLUDE = "${@bb.utils.contains('DISTRO', 'overc', 'busybox* , '', d )}"
 
 # password-less login
-IMAGE_FEATURES += "debug-tweaks"
+# 6.0: debug-tweaks removed; individual features it bundled
+IMAGE_FEATURES += "empty-root-password allow-empty-password allow-root-login post-install-logging"
 
 IMAGE_LINGUAS = ""
 
 IMAGE_FSTYPES ?= "tar.bz2 hddimg"
+# The x86 machine conf sets IMAGE_FSTYPES ?= "wic.zst" first, which makes the
+# recipe's ?= above a no-op; append hddimg explicitly so the live/ISO mechanism
+# (do_bootimg builds both .hddimg and .iso) actually runs.
+IMAGE_FSTYPES:append = " hddimg"
 
 # Be sure to do this after setting IMAGE_FSTYPES to ensure proper 'live'
 # handling. See note in documentation for IMAGE_FSTYPES.
@@ -79,7 +84,7 @@ PACKAGE_INSTALL += " \
     tar \
     coreutils \
     bzip2 \
-    python \
+    python3 \
     btrfs-tools \
     util-linux-uuidgen \
     "

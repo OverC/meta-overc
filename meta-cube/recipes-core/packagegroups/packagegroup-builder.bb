@@ -90,7 +90,7 @@ RDEPENDS:packagegroup-builder-sdk = "\
     make \
     perl-module-re \
     perl-module-text-wrap \
-    pkgconfig \
+    pkgconf \
     quilt \
     texinfo \
     zile"

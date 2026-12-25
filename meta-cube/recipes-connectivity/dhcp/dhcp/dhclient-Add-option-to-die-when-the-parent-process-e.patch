@@ -12,6 +12,7 @@ This patch adds the --psig to send a SIGKILL when the parent process
 terminates.
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  client/dhclient.c | 10 ++++++++++
  1 file changed, 10 insertions(+)

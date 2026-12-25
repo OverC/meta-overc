@@ -4,6 +4,7 @@ Date: Thu, 9 May 2019 17:01:19 -0400
 Subject: [PATCH] foo
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
+Upstream-Status: Pending
 ---
  src/udev/udev-node.c | 105 ++++++++++++++++++++++++++++++++++++++++++-
  1 file changed, 103 insertions(+), 2 deletions(-)

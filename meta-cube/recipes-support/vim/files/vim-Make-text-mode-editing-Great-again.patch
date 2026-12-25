@@ -24,6 +24,7 @@ I've added comments to clearly indicate this change does deviate from the
 vim default, so offended people can direct their complaints accordingly.
 
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+Upstream-Status: Pending
 ---
  runtime/defaults.vim | 26 +++++++++++++++-----------
  runtime/evim.vim     | 16 ++++++++--------

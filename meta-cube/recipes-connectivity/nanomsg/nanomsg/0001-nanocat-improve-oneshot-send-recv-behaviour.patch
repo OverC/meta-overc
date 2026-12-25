@@ -18,6 +18,7 @@ In particular, we add:
   - Add new diagnostic messages for --verbose mode runs
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@windriver.com>
+Upstream-Status: Pending
 ---
  tools/nanocat.c | 131 +++++++++++++++++++++++++++++++++++++++++++++-----------
  1 file changed, 107 insertions(+), 24 deletions(-)

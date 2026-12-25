@@ -38,12 +38,12 @@ ExecStartPre=sh -c "/etc/lxc/lxc-overlayscan"\nExecStartPre=sh -c "/etc/lxc/lxc-
 
 	# allow containers to connect to an OpenVSwitch bridge (br-int)
 	install -d ${D}/etc/lxc/
-	install -m 755 ${WORKDIR}/ovs-up ${D}/etc/lxc/ovs-up
-	install -m 755 ${WORKDIR}/ovs-down ${D}/etc/lxc/ovs-down
+	install -m 755 ${UNPACKDIR}/ovs-up ${D}/etc/lxc/ovs-up
+	install -m 755 ${UNPACKDIR}/ovs-down ${D}/etc/lxc/ovs-down
 
 	# add script to scan dir mount with overlay to delete duplicate file
-	install -m 755 ${WORKDIR}/lxc-overlayscan ${D}/etc/lxc/lxc-overlayscan
-	install -m 755 ${WORKDIR}/lxc-overlayrestore ${D}/etc/lxc/lxc-overlayrestore
-	install -m 755 ${WORKDIR}/overlayrestore ${D}/etc/lxc/overlayrestore
-	install -m 755 ${WORKDIR}/overlaycreate ${D}/etc/lxc/overlaycreate
+	install -m 755 ${UNPACKDIR}/lxc-overlayscan ${D}/etc/lxc/lxc-overlayscan
+	install -m 755 ${UNPACKDIR}/lxc-overlayrestore ${D}/etc/lxc/lxc-overlayrestore
+	install -m 755 ${UNPACKDIR}/overlayrestore ${D}/etc/lxc/overlayrestore
+	install -m 755 ${UNPACKDIR}/overlaycreate ${D}/etc/lxc/overlaycreate
 }

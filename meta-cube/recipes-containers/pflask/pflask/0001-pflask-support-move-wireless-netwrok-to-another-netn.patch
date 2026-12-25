@@ -4,6 +4,7 @@ Date: Mon, 18 Sep 2017 10:37:08 +0000
 Subject: [PATCH] pflask: enable moving wireless network to another netns
 
 Signed-off-by: Fupan Li <fupan.li@windriver.com>
+Upstream-Status: Pending
 ---
  src/netif.c | 125 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
  1 file changed, 125 insertions(+)

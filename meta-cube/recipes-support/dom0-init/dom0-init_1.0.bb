@@ -23,17 +23,17 @@ SYSTEMD_AUTO_ENABLE:${PN} = "enable"
 do_install() {
     install -d ${D}/${sbindir}
     for i in ${SRC_FILES_LIST}; do
-        install -m 0755 ${WORKDIR}/${i} ${D}/${sbindir}
+        install -m 0755 ${UNPACKDIR}/${i} ${D}/${sbindir}
     done
 
     install -d ${D}${systemd_unitdir}/system/
-    install -m 0644 ${WORKDIR}/dom0-ctl-core.service ${D}${systemd_unitdir}/system/
+    install -m 0644 ${UNPACKDIR}/dom0-ctl-core.service ${D}${systemd_unitdir}/system/
 
     install -d ${D}/${sysconfdir}
-    install -m 0744 ${WORKDIR}/dom0-ctl-core.conf ${D}/${sysconfdir}
+    install -m 0744 ${UNPACKDIR}/dom0-ctl-core.conf ${D}/${sysconfdir}
 
     install -d ${D}/${sysconfdir}/dom0.d
-    install -m 0770 ${WORKDIR}/firmware-sync ${D}/${sysconfdir}/dom0.d/
+    install -m 0770 ${UNPACKDIR}/firmware-sync ${D}/${sysconfdir}/dom0.d/
 }
 
 FILES:${PN} += "${sbin} \

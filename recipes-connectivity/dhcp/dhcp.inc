@@ -44,6 +44,9 @@ INITSCRIPT_NAME:dhcp-server = "dhcp-server"
 INITSCRIPT_PARAMS:dhcp-server = "defaults"
 
 CFLAGS += "-D_GNU_SOURCE"
+# 4.4.2-P1 is K&R-era C; GCC 15 defaults to gnu23 where old-style
+# declarations and pointer mismatches are errors. Keep it building.
+CFLAGS += "-std=gnu11 -Wno-error=implicit-function-declaration -Wno-error=int-conversion -Wno-error=implicit-int -Wno-error=incompatible-pointer-types -Wno-error=return-mismatch"
 EXTRA_OECONF = "--with-srv-lease-file=${localstatedir}/lib/dhcp/dhcpd.leases \
                 --with-srv6-lease-file=${localstatedir}/lib/dhcp/dhcpd6.leases \
                 --with-cli-lease-file=${localstatedir}/lib/dhcp/dhclient.leases \
@@ -63,15 +66,15 @@ do_install:append () {
 	install -d ${D}${sysconfdir}/init.d
 	install -d ${D}${sysconfdir}/default
 	install -d ${D}${sysconfdir}/dhcp
-	install -m 0755 ${WORKDIR}/init-relay ${D}${sysconfdir}/init.d/dhcp-relay
-	install -m 0644 ${WORKDIR}/default-relay ${D}${sysconfdir}/default/dhcp-relay
-	install -m 0755 ${WORKDIR}/init-server ${D}${sysconfdir}/init.d/dhcp-server
-	install -m 0644 ${WORKDIR}/default-server ${D}${sysconfdir}/default/dhcp-server
+	install -m 0755 ${UNPACKDIR}/init-relay ${D}${sysconfdir}/init.d/dhcp-relay
+	install -m 0644 ${UNPACKDIR}/default-relay ${D}${sysconfdir}/default/dhcp-relay
+	install -m 0755 ${UNPACKDIR}/init-server ${D}${sysconfdir}/init.d/dhcp-server
+	install -m 0644 ${UNPACKDIR}/default-server ${D}${sysconfdir}/default/dhcp-server
 
 	rm -f ${D}${sysconfdir}/dhclient.conf*
 	rm -f ${D}${sysconfdir}/dhcpd.conf*
-	install -m 0644 ${WORKDIR}/dhclient.conf ${D}${sysconfdir}/dhcp/dhclient.conf
-	install -m 0644 ${WORKDIR}/dhcpd.conf ${D}${sysconfdir}/dhcp/dhcpd.conf
+	install -m 0644 ${UNPACKDIR}/dhclient.conf ${D}${sysconfdir}/dhcp/dhclient.conf
+	install -m 0644 ${UNPACKDIR}/dhcpd.conf ${D}${sysconfdir}/dhcp/dhcpd.conf
 
 	install -d ${D}${base_sbindir}/
 	if [ "${sbindir}" != "${base_sbindir}" ]; then
@@ -81,9 +84,9 @@ do_install:append () {
 
 	# Install systemd unit files
 	install -d ${D}${systemd_unitdir}/system
-	install -m 0644 ${WORKDIR}/dhcpd.service ${D}${systemd_unitdir}/system
-	install -m 0644 ${WORKDIR}/dhcpd6.service ${D}${systemd_unitdir}/system
-	install -m 0644 ${WORKDIR}/dhcrelay.service ${D}${systemd_unitdir}/system
+	install -m 0644 ${UNPACKDIR}/dhcpd.service ${D}${systemd_unitdir}/system
+	install -m 0644 ${UNPACKDIR}/dhcpd6.service ${D}${systemd_unitdir}/system
+	install -m 0644 ${UNPACKDIR}/dhcrelay.service ${D}${systemd_unitdir}/system
 	sed -i -e 's,@SBINDIR@,${sbindir},g' ${D}${systemd_unitdir}/system/dhcpd*.service ${D}${systemd_unitdir}/system/dhcrelay.service
 	sed -i -e 's,@SYSCONFDIR@,${sysconfdir},g' ${D}${systemd_unitdir}/system/dhcpd*.service
 	sed -i -e 's,@base_bindir@,${base_bindir},g' ${D}${systemd_unitdir}/system/dhcpd*.service
@@ -91,8 +94,8 @@ do_install:append () {
 	sed -i -e 's,@SYSCONFDIR@,${sysconfdir},g' ${D}${systemd_unitdir}/system/dhcrelay.service
 
 	install -d ${D}${base_sbindir}
-	install -m 0755 ${WORKDIR}/dhclient-systemd-wrapper ${D}${base_sbindir}/dhclient-systemd-wrapper
-	install -m 0644 ${WORKDIR}/dhclient.service ${D}${systemd_unitdir}/system
+	install -m 0755 ${UNPACKDIR}/dhclient-systemd-wrapper ${D}${base_sbindir}/dhclient-systemd-wrapper
+	install -m 0644 ${UNPACKDIR}/dhclient.service ${D}${systemd_unitdir}/system
 	sed -i -e 's,@SYSCONFDIR@,${sysconfdir},g' ${D}${systemd_unitdir}/system/dhclient.service
 	sed -i -e 's,@BASE_SBINDIR@,${base_sbindir},g' ${D}${systemd_unitdir}/system/dhclient.service
 }
@@ -100,6 +103,9 @@ do_install:append () {
 PACKAGES += "dhcp-libs dhcp-server dhcp-server-config dhcp-client dhcp-relay dhcp-omshell"
 
 PACKAGES:remove = "${PN}"
+# bitbake.conf auto-recommends the main package from -dev
+# (DEV_PKG_DEPENDENCY); the main package is removed above, so clear it.
+RRECOMMENDS:${PN}-dev = ""
 RDEPENDS:${PN}-client += "${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'iproute2', '', d)}"
 RDEPENDS:${PN}-dev = ""
 RDEPENDS:${PN}-staticdev = ""
@@ -147,3 +153,4 @@ pkg_postrm:dhcp-client() {
         echo "Not removing ${localstatedir}/lib/dhcp as it is non-empty."
     fi
 }
+

@@ -14,12 +14,12 @@ SRC_URI = " \
 
 do_install() {
     install -d ${D}${base_sbindir}
-    install -m 0755 ${WORKDIR}/vrf-init ${D}${base_sbindir}/vrf-init
+    install -m 0755 ${UNPACKDIR}/vrf-init ${D}${base_sbindir}/vrf-init
 
     install -d ${D}/${prefix}
     install -d ${D}/${bindir}
-    install -m 0755 ${WORKDIR}/vrf-iface-add ${D}/${bindir}/
-    install -m 0755 ${WORKDIR}/vrf-iface-del ${D}/${bindir}/
+    install -m 0755 ${UNPACKDIR}/vrf-iface-add ${D}/${bindir}/
+    install -m 0755 ${UNPACKDIR}/vrf-iface-del ${D}/${bindir}/
 }
 
 FILES:${PN} += " \

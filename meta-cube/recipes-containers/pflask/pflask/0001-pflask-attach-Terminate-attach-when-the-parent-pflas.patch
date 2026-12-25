@@ -10,6 +10,7 @@ the server is gone the client should exit immediately to avoid an
 infinite loop.
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  src/pty.c | 7 +++++++
  1 file changed, 7 insertions(+)

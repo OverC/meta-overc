@@ -6,6 +6,7 @@ Subject: [PATCH 2/6] Add escape-char command line argument
 The escape character should be able to be changed and disabled in pflask.
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  src/cmdline.c | 25 ++++++++++++++++++++++++-
  src/cmdline.h |  4 ++++

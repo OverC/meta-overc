@@ -13,14 +13,14 @@ SRC_URI = "file://LICENSE.GPL2 \
 	file://siphash24.h \
 	file://rndmac.service"
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 FILES:${PN} += "${systemd_unitdir}/system/rndmac.service"
 
 do_install() {
 	oe_runmake DEST=${D}${bindir} install
 	install -d ${D}/${systemd_unitdir}/system
-	install -m 644 ${WORKDIR}/rndmac.service ${D}/${systemd_unitdir}/system
+	install -m 644 ${UNPACKDIR}/rndmac.service ${D}/${systemd_unitdir}/system
 }
 
 # The hashmac program will compute a mac address for an interface the

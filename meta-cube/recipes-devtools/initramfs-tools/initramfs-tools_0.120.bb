@@ -8,7 +8,7 @@ SRC_URI[sha256sum] = "e5bd5a4fa543e9438ad59399d275681c7db0840fed2c531383ad81d5d8
 
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/GPL-2.0-only;md5=801f80980d171dd6425610833a22dbe6"
 
-S = "${WORKDIR}/${PN}"
+S = "${UNPACKDIR}/${PN}"
 
 RDEPENDS:${PN} = "libudev cpio util-linux kmod"
 

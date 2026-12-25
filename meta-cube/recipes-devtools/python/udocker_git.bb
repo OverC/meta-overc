@@ -15,7 +15,6 @@ SRC_URI = "git://github.com/indigo-dc/udocker.git;branch=master;protocol=https \
            file://0001-commands-prevent-autoinstall-by-default.patch"
 SRCREV = "94fcec123257d47c4629dadd04add4247cd74f8c"
 
-S = "${WORKDIR}/git"
 
 DEPENDS = ""
 RDEPENDS:${PN} = " \

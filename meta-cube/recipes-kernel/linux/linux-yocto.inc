@@ -12,8 +12,10 @@ SRC_URI += "file://xt-checksum.scc \
             file://virt.scc \
             file://k8s.scc \
             "
-# this is not only config, but a patch ...
-SRC_URI:append = "${@bb.utils.contains('DISTRO', 'overc', 'file://uncontain.scc', '', d )}"
+# uncontain.scc carries the OverC CAP_ADMIN_NS / setns(CLONE_PARENT) escape
+# mechanism; the two kernel patches were rebased onto 6.6.162 (nsset install
+# API, copy_creds tail) and apply cleanly.
+SRC_URI:append = " ${@bb.utils.contains('DISTRO', 'overc', 'file://uncontain.scc', '', d )}"
 
 KERNEL_FEATURES:append = " features/kvm/qemu-kvm-enable.scc"
 KERNEL_FEATURES:append = " features/nfsd/nfsd-enable.scc"
@@ -23,7 +25,7 @@ KERNEL_FEATURES:append = " cfg/systemd.scc"
 KERNEL_FEATURES:append = " cfg/fs/ext3.scc"
 KERNEL_FEATURES:append = " cfg/fs/ext2.scc"
 
-KERNEL_MODULE_AUTOLOAD:append = "nf_conntrack_ipv6 openvswitch"
+KERNEL_MODULE_AUTOLOAD:append = "nf_conntrack openvswitch"
 
 # kubernetes stuff. maybe hide in a distro variable ?
 KERNEL_MODULE_AUTOLOAD:append = "ip_vs_rr ip_vs_wrr ip_vs_sh"
@@ -35,16 +37,11 @@ KERNEL_MODULE_AUTOLOAD:append = "ip_set ip_set_hash_ipportnet ip_set_hash_ipmark
 KERNEL_MODULE_AUTOLOAD:append = "ip_set_bitmap_port ip_set_hash_netportnet ip_set_hash_mac"
 KERNEL_MODULE_AUTOLOAD:append = "ip_set_hash_net ip_set_bitmap_ip ip_set_hash_ipmac ip_set_list_set"
 KERNEL_MODULE_AUTOLOAD:append = "ip_set_hash_netiface ip_set_hash_ipport ip_set_hash_netnet"
-KERNEL_MODULE_PROBECONF:append = "nf_conntrack nf_conntrack_ipv6"
+KERNEL_MODULE_PROBECONF:append = "nf_conntrack"
 module_conf_nf_conntrack = "options nf_conntrack hashsize=131072"
-module_conf_nf_conntrack_ipv6 = "options nf_conntrack_ipv6 hashsize=131072"
 
-# we trust the latest!
-SRCREV_machine_${MACHINE}="${AUTOREV}"
-SRCREV_meta="${AUTOREV}"
-
-# we are ok with version mismatches, since AUTOREV is frequently used
-deltask kernel_version_sanity_check
+# Pin to the SRCREVs of the linux-yocto recipe (6.6.y) instead of
+# tracking AUTOREV, so builds are reproducible.
 
 # Don't install the normal kernel image if the bundled kernel configured
 python __anonymous () {

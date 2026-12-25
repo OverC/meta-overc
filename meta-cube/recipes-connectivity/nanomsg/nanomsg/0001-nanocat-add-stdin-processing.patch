@@ -11,6 +11,7 @@ We also add parameters for timeout behaviour, buffered/unbuffered
 and oneshot operation.
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@windriver.com>
+Upstream-Status: Pending
 ---
  tools/nanocat.c | 450 ++++++++++++++++++++++++++++++++++++++++++++++++++++----
  1 file changed, 423 insertions(+), 27 deletions(-)
