@@ -27,3 +27,7 @@ do_install () {
 
 SRC_URI[md5sum] = "777d8d4c718220063511e82e16275d1b"
 SRC_URI[sha256sum] = "44c97b2d47a109c709cdd4181d9ba941fee50dbb64448018b91d4a2fffe69cf2"
+
+# Legacy C code: GCC 15 (gnu23 default) turns K&R-era declarations and
+# pointer mismatches into hard errors. Keep these building.
+CFLAGS += "-std=gnu11 -Wno-error=implicit-function-declaration -Wno-error=int-conversion -Wno-error=implicit-int -Wno-error=incompatible-pointer-types -Wno-error=return-mismatch"

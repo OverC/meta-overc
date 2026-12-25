@@ -45,3 +45,7 @@ FILES:${PN} += "${sbin} \
                 ${systemd_unitdir}/system \
                 ${sysconfdir} \
 "
+
+# Legacy C code: GCC 15 (gnu23 default) turns K&R-era declarations and
+# pointer mismatches into hard errors. Keep these building.
+CFLAGS += "-std=gnu11 -Wno-error=implicit-function-declaration -Wno-error=int-conversion -Wno-error=implicit-int -Wno-error=incompatible-pointer-types -Wno-error=return-mismatch"
