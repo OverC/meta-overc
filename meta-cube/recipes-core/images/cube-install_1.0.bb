@@ -11,7 +11,8 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 PACKAGE_EXCLUDE = "${@bb.utils.contains('DISTRO', 'overc', 'busybox* , '', d )}"
 
 # password-less login
-IMAGE_FEATURES += "debug-tweaks"
+# 6.0: debug-tweaks removed; individual features it bundled
+IMAGE_FEATURES += "empty-root-password allow-empty-password allow-root-login post-install-logging"
 
 IMAGE_LINGUAS = ""
 
