@@ -25,3 +25,7 @@ PV = "1.0.0+git${SRCPV}"
 
 
 inherit cmake pkgconfig
+
+# nanomsg 1.0.0 declares cmake_minimum_required < 3.5; CMake 4 removed
+# compatibility with those. Allow the legacy policy version.
+EXTRA_OECMAKE += "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
