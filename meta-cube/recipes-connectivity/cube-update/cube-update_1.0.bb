@@ -22,7 +22,10 @@ SRC_URI += " \
 
 S = "${UNPACKDIR}"
 
-inherit autotools update-rc.d systemd
+# autotools inherit dropped: this is a shell-script recipe with no configure
+# script; wrynose's autotools bbfatal's when one is missing. do_compile is
+# noexec and do_install is hand-rolled below, so nothing else is needed.
+inherit update-rc.d systemd
 
 FILES:${PN} += " \
 	${sysconfdir}/cube-update/* \
