@@ -14,6 +14,7 @@ Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
 
 diff --git a/doc/screen.1 b/doc/screen.1
 index 21694ff8e02e..d3aab704d9b5 100644
+Upstream-Status: Pending
 --- a/doc/screen.1
 +++ b/doc/screen.1
 @@ -294,6 +294,11 @@ emulation (only affects auto-margin terminals without `LP').

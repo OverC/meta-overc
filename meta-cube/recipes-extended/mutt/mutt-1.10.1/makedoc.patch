@@ -1,3 +1,4 @@
+Upstream-Status: Pending
 diff --git a/doc/Makefile.am b/doc/Makefile.am
 index 9346696..f021999 100644
 --- a/doc/Makefile.am
