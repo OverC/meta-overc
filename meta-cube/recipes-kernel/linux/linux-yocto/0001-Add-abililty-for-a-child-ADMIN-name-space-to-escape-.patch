@@ -19,6 +19,7 @@ space
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
 Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
+Upstream-Status: Pending
 ---
  include/uapi/linux/capability.h |  5 ++-
  kernel/exit.c                   | 23 ++++++++++
@@ -26,11 +27,15 @@ Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
  kernel/nsproxy.c                | 79 ++++++++++++++++++++++++++++++++-
  4 files changed, 112 insertions(+), 2 deletions(-)
 
+[Rebased onto linux-yocto 6.6.162 (scarthgap): setns CLONE_PARENT block ported to the
+ nsset prepare/validate/commit API; pidns_install_override uses container_of (to_pid_ns
+ is file-local in 6.6); cred.c block re-inserted at copy_creds tail. Semantics unchanged.]
+
 diff --git a/include/uapi/linux/capability.h b/include/uapi/linux/capability.h
-index c6ca33034147..646b37b47ab1 100644
+index 5bb906098697..2c9fca5eae06 100644
 --- a/include/uapi/linux/capability.h
 +++ b/include/uapi/linux/capability.h
-@@ -416,8 +416,11 @@ struct vfs_ns_cap_data {
+@@ -417,8 +417,11 @@ struct vfs_ns_cap_data {
  /* Allow writing to ns_last_pid */
  
  #define CAP_CHECKPOINT_RESTORE	40
@@ -44,10 +49,10 @@ index c6ca33034147..646b37b47ab1 100644
  #define cap_valid(x) ((x) >= 0 && (x) <= CAP_LAST_CAP)
  
 diff --git a/kernel/exit.c b/kernel/exit.c
-index d13d67fc5f4e..03d3c9f7d2b6 100644
+index e2dae48578d9..4f5eb06a1fed 100644
 --- a/kernel/exit.c
 +++ b/kernel/exit.c
-@@ -86,6 +86,22 @@ static void __unhash_process(struct task_struct *p, bool group_dead)
+@@ -137,6 +137,22 @@ static void __unhash_process(struct task_struct *p, bool group_dead)
  	list_del_rcu(&p->thread_node);
  }
  
@@ -70,7 +75,7 @@ index d13d67fc5f4e..03d3c9f7d2b6 100644
  /*
   * This function expects the tasklist_lock write-locked.
   */
-@@ -987,6 +1003,9 @@ static int wait_task_zombie(struct wait_opts *wo, struct task_struct *p)
+@@ -1111,6 +1127,9 @@ static int wait_task_zombie(struct wait_opts *wo, struct task_struct *p)
  	uid_t uid = from_kuid_munged(current_user_ns(), task_uid(p));
  	struct waitid_info *infop;
  
@@ -80,7 +85,7 @@ index d13d67fc5f4e..03d3c9f7d2b6 100644
  	if (!likely(wo->wo_flags & WEXITED))
  		return 0;
  
-@@ -1185,6 +1204,8 @@ static int wait_task_stopped(struct wait_opts *wo,
+@@ -1310,6 +1329,8 @@ static int wait_task_stopped(struct wait_opts *wo,
  	 */
  	get_task_struct(p);
  	pid = task_pid_vnr(p);
@@ -89,7 +94,7 @@ index d13d67fc5f4e..03d3c9f7d2b6 100644
  	why = ptrace ? CLD_TRAPPED : CLD_STOPPED;
  	read_unlock(&tasklist_lock);
  	sched_annotate_sleep();
-@@ -1235,6 +1256,8 @@ static int wait_task_continued(struct wait_opts *wo, struct task_struct *p)
+@@ -1360,6 +1381,8 @@ static int wait_task_continued(struct wait_opts *wo, struct task_struct *p)
  	spin_unlock_irq(&p->sighand->siglock);
  
  	pid = task_pid_vnr(p);
@@ -99,10 +104,10 @@ index d13d67fc5f4e..03d3c9f7d2b6 100644
  	read_unlock(&tasklist_lock);
  	sched_annotate_sleep();
 diff --git a/kernel/fork.c b/kernel/fork.c
-index 0abb1ef94f73..0fe6575636fa 100644
+index 25a54d303565..5754fd7e5139 100644
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -2468,6 +2468,13 @@ pid_t kernel_clone(struct kernel_clone_args *args)
+@@ -2933,6 +2933,13 @@ pid_t kernel_clone(struct kernel_clone_args *args)
  
  	pid = get_task_pid(p, PIDTYPE_PID);
  	nr = pid_vnr(pid);
@@ -117,128 +122,133 @@ index 0abb1ef94f73..0fe6575636fa 100644
  	if (clone_flags & CLONE_PARENT_SETTID)
  		put_user(nr, args->parent_tid);
 diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-index 12dd41b39a7f..d9ce4d5072a8 100644
+index 15781acaac1c..2e1f49756743 100644
 --- a/kernel/nsproxy.c
 +++ b/kernel/nsproxy.c
-@@ -13,6 +13,7 @@
+@@ -13,6 +13,9 @@
  #include <linux/export.h>
  #include <linux/nsproxy.h>
  #include <linux/init_task.h>
 +#include "../fs/mount.h"
++#include <linux/security.h>
++#include <linux/capability.h>
  #include <linux/mnt_namespace.h>
  #include <linux/utsname.h>
  #include <linux/pid_namespace.h>
-@@ -528,18 +529,90 @@ static void commit_nsset(struct nsset *nsset)
- 	switch_task_namespaces(me, nsset->nsproxy);
+@@ -543,6 +546,24 @@ static void commit_nsset(struct nsset *nsset)
  	nsset->nsproxy = NULL;
  }
-+static int pidns_install_override(struct nsproxy *nsproxy,
-+				  struct ns_common *ns)
+ 
++/*
++ * OverC uncontain: pidns install that skips the "may only enter the current
++ * or a descendant pid namespace" check, so a process holding CAP_ADMIN_NS
++ * can return to a shallower (root) pid namespace.
++ */
++static int pidns_install_override(struct nsset *nsset, struct ns_common *ns)
 +{
-+	struct pid_namespace *new = container_of(ns, struct pid_namespace,
-+						 ns);
++	struct pid_namespace *new = container_of(ns, struct pid_namespace, ns);
++
 +	if (!ns_capable(new->user_ns, CAP_SYS_ADMIN) ||
-+	    !ns_capable(current_user_ns(), CAP_SYS_ADMIN))
++	    !ns_capable(nsset->cred->user_ns, CAP_SYS_ADMIN))
 +		return -EPERM;
-+	put_pid_ns(nsproxy->pid_ns_for_children);
-+	if (new == &init_pid_ns)
-+		nsproxy->pid_ns_for_children = &init_pid_ns;
-+	else
-+		nsproxy->pid_ns_for_children = get_pid_ns(new);
++
++	put_pid_ns(nsset->nsproxy->pid_ns_for_children);
++	nsset->nsproxy->pid_ns_for_children = get_pid_ns(new);
 +	return 0;
 +}
- 
++
  SYSCALL_DEFINE2(setns, int, fd, int, flags)
  {
- 	struct file *file;
- 	struct ns_common *ns = NULL;
-+	struct nsproxy *new_nsproxy, *nsp;
- 	struct nsset nsset = {};
-+	int (*alt_install)(struct nsproxy *nsproxy,
-+			   struct ns_common *ns) = NULL;
- 	int err = 0;
- 
- 	file = fget(fd);
- 	if (!file)
+ 	struct fd f = fdget(fd);
+@@ -553,6 +574,91 @@ SYSCALL_DEFINE2(setns, int, fd, int, flags)
+ 	if (!f.file)
  		return -EBADF;
  
-+	err = -EINVAL;
-+	int nstype = flags;
-+	if (nstype & CLONE_PARENT) {
-+		nstype &= ~CLONE_PARENT;
++	/*
++	 * OverC uncontain: setns(fd, CLONE_PARENT|CLONE_NEWxxx) with
++	 * CAP_ADMIN_NS enters the root (init_task) namespace of the given
++	 * type, bypassing the normal namespace ancestry rules.
++	 */
++	if (flags & CLONE_PARENT) {
++		int nstype = flags & ~CLONE_PARENT;
++		struct nsproxy *nsp;
++
 +		if (!init_task.nsproxy ||
 +		    !ns_capable(current_user_ns(), CAP_ADMIN_NS)) {
 +			err = -EPERM;
 +			goto out;
 +		}
 +		nsp = init_task.nsproxy;
-+		switch(nstype) {
++		switch (nstype) {
 +		case CLONE_NEWNS:
-+			if (!nsp->mnt_ns)
++			if (!nsp->mnt_ns) {
++				err = -EINVAL;
 +				goto out;
++			}
 +			ns = &nsp->mnt_ns->ns;
 +			break;
 +		case CLONE_NEWPID:
-+			if (!nsp->pid_ns_for_children)
++			if (!nsp->pid_ns_for_children) {
++				err = -EINVAL;
 +				goto out;
++			}
 +			ns = &nsp->pid_ns_for_children->ns;
-+			alt_install = pidns_install_override;
 +			break;
 +#ifdef CONFIG_NET
 +		case CLONE_NEWNET:
-+			if (!nsp->net_ns)
++			if (!nsp->net_ns) {
++				err = -EINVAL;
 +				goto out;
++			}
 +			ns = &nsp->net_ns->ns;
 +			break;
 +#endif
 +		case CLONE_NEWUTS:
-+			if (!nsp->uts_ns)
++			if (!nsp->uts_ns) {
++				err = -EINVAL;
 +				goto out;
++			}
 +			ns = &nsp->uts_ns->ns;
 +			break;
 +#if defined(CONFIG_POSIX_MQUEUE) || defined(CONFIG_SYSVIPC)
 +		case CLONE_NEWIPC:
-+			if (!nsp->ipc_ns)
++			if (!nsp->ipc_ns) {
++				err = -EINVAL;
 +				goto out;
++			}
 +			ns = &nsp->ipc_ns->ns;
 +			break;
 +#endif
 +#ifdef CONFIG_CGROUPS
 +		case CLONE_NEWCGROUP:
-+			if (!nsp->cgroup_ns)
++			if (!nsp->cgroup_ns) {
++				err = -EINVAL;
 +				goto out;
++			}
 +			ns = &nsp->cgroup_ns->ns;
 +			break;
 +#endif
 +		default:
++			err = -EINVAL;
 +			goto out;
 +		}
-+	} else {
-+		ns = get_proc_ns(file_inode(file));
-+	}
- 	if (proc_ns_file(file)) {
- 		ns = get_proc_ns(file_inode(file));
- 		if (flags && (ns->ops->type != flags))
-@@ -553,7 +626,10 @@ SYSCALL_DEFINE2(setns, int, fd, int, flags)
- 	if (err)
- 		goto out;
- 
--	err = prepare_nsset(flags, &nsset);
-+	if (alt_install)
-+		err = alt_install(new_nsproxy, ns);
-+	else
-+		err = prepare_nsset(flags, &nsset);
- 	if (err)
- 		goto out;
- 
-@@ -571,6 +647,7 @@ SYSCALL_DEFINE2(setns, int, fd, int, flags)
- 	return err;
- }
- 
 +
- int __init nsproxy_cache_init(void)
- {
- 	nsproxy_cachep = KMEM_CACHE(nsproxy, SLAB_PANIC);
--- 
-2.19.1
-
++		err = prepare_nsset(nstype, &nsset);
++		if (err)
++			goto out;
++		if (nstype == CLONE_NEWPID)
++			err = pidns_install_override(&nsset, ns);
++		else
++			err = validate_ns(&nsset, ns);
++		if (!err) {
++			commit_nsset(&nsset);
++			perf_event_namespaces(current);
++		}
++		put_nsset(&nsset);
++		fdput(f);
++		return err;
++	}
++
+ 	if (proc_ns_file(f.file)) {
+ 		ns = get_proc_ns(file_inode(f.file));
+ 		if (flags && (ns->ops->type != flags))

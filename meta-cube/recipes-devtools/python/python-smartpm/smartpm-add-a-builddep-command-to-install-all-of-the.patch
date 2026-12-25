@@ -13,6 +13,7 @@ For more information about its usage, please run:
 $smart builddep -h.
 
 Signed-off-by: fupan li <fupan.li@windriver.com>
+Upstream-Status: Pending
 ---
  smart/backends/rpm/base.py     |  10 ++-
  smart/backends/rpm/header.py   |  57 ++++++++++++---

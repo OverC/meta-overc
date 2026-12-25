@@ -17,6 +17,7 @@ prime our stdin check with two more characters. This lets us send
 the entire code and we have full ansi escape sequences working
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@windriver.com>
+Upstream-Status: Pending
 ---
  tools/nanocat.c | 17 ++++++++++++++++-
  1 file changed, 16 insertions(+), 1 deletion(-)

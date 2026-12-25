@@ -10,6 +10,7 @@ the screen-getty functionality for sharing a serial port and allowing
 the real console to be connected to a multiplexer.
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  src/pty.c | 15 +++++++++++++++
  1 file changed, 15 insertions(+)

@@ -6,6 +6,7 @@ Subject: [PATCH] grub: enable serial console by default
 Have grub go to the serial console and the default VGA console.
 
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+Upstream-Status: Pending
 ---
  util/grub.d/00_header.in | 4 ++++
  1 file changed, 4 insertions(+)

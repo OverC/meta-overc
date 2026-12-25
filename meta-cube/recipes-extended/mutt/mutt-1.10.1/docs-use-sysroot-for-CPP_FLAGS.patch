@@ -4,6 +4,7 @@ Date: Wed, 8 Apr 2015 15:55:05 -0400
 Subject: [PATCH] docs: use sysroot for CPP_FLAGS
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@windriver.com>
+Upstream-Status: Pending
 ---
  doc/Makefile.am | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

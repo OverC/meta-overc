@@ -7,6 +7,7 @@ Without enforcing these flags, we get link and relocation
 errors.
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
+Upstream-Status: Pending
 ---
  rules.mk | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

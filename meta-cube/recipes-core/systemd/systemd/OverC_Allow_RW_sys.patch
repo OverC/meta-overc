@@ -8,35 +8,37 @@ needs to be turned off as if /sys was RO.
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
 Signed-off-by: Mark Asselstine <mark.asselstine@windriver.com>
----
- src/core/device.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/src/core/device.c b/src/core/device.c
-index a2d00a0..1169e56 100644
---- a/src/core/device.c
-+++ b/src/core/device.c
-@@ -986,9 +986,19 @@ static bool device_supported(void) {
-         /* If /sys is read-only we don't support device units, and any
-          * attempts to start one should fail immediately. */
+Rebased for systemd 255 (scarthgap): upstream removed
+device_supported() in favor of udev_available() (commit f374631a56
+"core/device: use udev_available()"), so the container check moved
+there. Semantics unchanged: $container set -> device units off.
+Upstream-Status: Pending
+---
+ src/shared/udev-util.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+--- a/src/shared/udev-util.c
++++ b/src/shared/udev-util.c
+@@ -2,6 +2,7 @@
  
--        if (read_only < 0)
-+        if (read_only < 0) {
-                 read_only = path_is_read_only_fs("/sys");
+ #include <ctype.h>
+ #include <errno.h>
++#include <stdlib.h>
+ #include <unistd.h>
  
-+                /* Secondardy check against container */
-+                if (!read_only) {
-+                        const char *c;
+ #include "alloc-util.h"
+@@ -380,6 +381,13 @@
+         if (cache >= 0)
+                 return cache;
+ 
++        /* OverC: privileged containers get a read-write /sys, but device
++         * units must stay off inside containers (the old device_supported()
++         * container check, re-homed here after upstream replaced it with
++         * udev_available()). */
++        if (!isempty(getenv("container")))
++                return (cache = 0);
 +
-+                        c = getenv("container");
-+                        if (!isempty(c))
-+                                read_only = 1;
-+                }
-+       }
-+
-         return read_only <= 0;
+         return (cache = (path_is_read_only_fs("/sys/") <= 0));
  }
  
--- 
-2.7.4
-

@@ -4,6 +4,7 @@ Date: Mon, 5 Dec 2016 23:45:16 -0500
 Subject: [PATCH] pflask: add pivot_root support
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@windriver.com>
+Upstream-Status: Pending
 ---
  src/cmdline.c   |  66 ++++++++++++++++++++++++----------
  src/cmdline.ggo |   2 ++

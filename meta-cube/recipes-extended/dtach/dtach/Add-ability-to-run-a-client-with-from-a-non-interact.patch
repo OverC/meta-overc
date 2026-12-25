@@ -13,6 +13,7 @@ New option:
 -T  Allow client to run without a controlling terminal
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  main.c | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)

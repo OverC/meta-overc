@@ -100,6 +100,9 @@ do_install:append () {
 PACKAGES += "dhcp-libs dhcp-server dhcp-server-config dhcp-client dhcp-relay dhcp-omshell"
 
 PACKAGES:remove = "${PN}"
+# bitbake.conf auto-recommends the main package from -dev
+# (DEV_PKG_DEPENDENCY); the main package is removed above, so clear it.
+RRECOMMENDS:${PN}-dev = ""
 RDEPENDS:${PN}-client += "${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'iproute2', '', d)}"
 RDEPENDS:${PN}-dev = ""
 RDEPENDS:${PN}-staticdev = ""
@@ -147,3 +150,4 @@ pkg_postrm:dhcp-client() {
         echo "Not removing ${localstatedir}/lib/dhcp as it is non-empty."
     fi
 }
+

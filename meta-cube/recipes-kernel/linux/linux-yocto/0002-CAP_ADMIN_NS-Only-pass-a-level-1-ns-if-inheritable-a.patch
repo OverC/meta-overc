@@ -16,13 +16,18 @@ restrictions/permissions/responsibilities that come with this
 capability.
 
 Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
+Upstream-Status: Pending
 ---
  kernel/cred.c |   21 +++++++++++++++++++++
  1 file changed, 21 insertions(+)
 
+[Rebased onto linux-yocto 6.6.162 (scarthgap): block re-inserted at the tail of
+ copy_creds() (before cred installation), which moved with 6.6 cred lifecycle
+ changes. Semantics unchanged.]
+
 --- a/kernel/cred.c
 +++ b/kernel/cred.c
-@@ -372,6 +372,27 @@ int copy_creds(struct task_struct *p, un
+@@ -337,6 +337,28 @@ int copy_creds(struct task_struct *p, unsigned long clone_flags)
  	}
  #endif
  
@@ -47,6 +52,7 @@ Signed-off-by: Jason Wessel <jason.wessel@windriver.com>
 +			cap_lower(new->cap_permitted, CAP_ADMIN_NS);
 +		}
 +	}
- 	atomic_inc(&new->user->processes);
++
  	p->cred = p->real_cred = get_cred(new);
- 	alter_cred_subscribers(new, 2);
+ 	inc_rlimit_ucounts(task_ucounts(p), UCOUNT_RLIMIT_NPROC, 1);
+ 	return 0;

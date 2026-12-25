@@ -17,6 +17,7 @@ will avoid i/o errors and will also cause a quicker return as we don't
 have to wait for the timeout.
 
 Signed-off-by: Mark Asselstine <asselsm@gmail.com>
+Upstream-Status: Pending
 ---
  socat.c | 9 +++++++++
  1 file changed, 9 insertions(+)
