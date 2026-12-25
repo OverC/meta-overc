@@ -80,7 +80,7 @@ PACKAGE_INSTALL += " \
     tar \
     coreutils \
     bzip2 \
-    python \
+    python3 \
     btrfs-tools \
     util-linux-uuidgen \
     "
